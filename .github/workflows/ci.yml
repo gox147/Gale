@@ -28,5 +28,10 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/14752222/Gox.git _gox
           cd _gox && go build -o ../../gox ./cmd/gox
+      # gx/agent 的 screenSize 需要 X server；用 Xvfb 提供无头显示。
+      - name: Setup headless X
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb
       - name: Run smoke test
-        run: ./gox test/smoke.js
+        run: xvfb-run -a -s "-screen 0 1280x800x24" ./gox test/smoke.js
