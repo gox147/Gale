@@ -27,9 +27,11 @@ export function getCapabilities() {
 export function pickEncoder(prefer = "h265") {
   const info = encoderInfo();
   const codecs = (info && info.codecs) || [];
-  const has = (name) => codecs.some((c) => c.hardware && c.name === name);
-  if (prefer === "h265" && has("h265")) return "h265";
-  if (has("h264")) return "h264";
+  // codecs[].name 是具体编码器名 (h264_nvenc / hevc_qsv / libopenh264)，
+  // 逻辑格式在 codecs[].codec ("h264"/"h265")。判定要用 codec 而非 name。
+  const hasHW = (codec) => codecs.some((c) => c.hardware && c.codec === codec);
+  if (prefer === "h265" && hasHW("h265")) return "h265";
+  if (hasHW("h264")) return "h264";
   return "h264"; // 软编兜底由 gx/agent.createVideoStream 内部处理
 }
 
