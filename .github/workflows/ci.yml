@@ -24,11 +24,12 @@ jobs:
         with:
           go-version: "1.26"
       # Gale 是 goxjs 客户端：API 在 Gox 主仓，这里构建运行时来跑 smoke。
+      # 注意 gox 必须构建到 $GITHUB_WORKSPACE (Gale checkout 目录) 下，
+      # 否则后续 ./gox 找不到 —— 先前失败正是构建到了 runner 根上一级。
       - name: Build Gox runtime
         run: |
-          git clone --depth 1 https://github.com/14752222/Gox.git _gox
-          cd _gox && go build -o ../../gox ./cmd/gox
-      # gx/agent 的 screenSize 需要 X server；用 Xvfb 提供无头显示。
+          git clone --depth 1 https://github.com/14752222/Gox.git "$RUNNER_TEMP/_gox"
+          cd "$RUNNER_TEMP/_gox" && go build -o "$GITHUB_WORKSPACE/gox" ./cmd/gox
       - name: Setup headless X
         run: |
           sudo apt-get update -q
