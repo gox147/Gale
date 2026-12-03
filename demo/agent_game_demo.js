@@ -5,7 +5,7 @@
 //   - 输入: 用 mouseMoveRel 而非绝对坐标 (FPS 指针锁定必需)
 //   - 不调 flushInput: 输入 fire-and-forget, 热路径不花 round-trip
 //
-// 运行: DISPLAY=:0 gox testdata/agent_game_demo.js
+// 运行: DISPLAY=:0 gox demo/agent_game_demo.js
 import { capabilities, screenSize, captureScreen, mouseMoveRel, mouseClick, mouseDown, mouseUp, keyDown, keyUp } from "gx/agent";
 
 const URL = "ws://127.0.0.1:9000/agent";

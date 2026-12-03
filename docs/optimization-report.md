@@ -187,8 +187,8 @@ go build ./... && DISPLAY=:100 go test ./agent/... -count=1
 
 # 3. 二进制帧端到端（relay 来自 Gale-Relay 仓库）
 relay &                           # Gale-Relay 的 cmd/relay 二进制
-./gale testdata/agent_4k_demo.js &
-./gale testdata/agent_4k_viewer.js   # 观察 stats 与带宽
+gox demo/agent_4k_demo.js &
+gox demo/agent_4k_viewer.js   # 观察 stats 与带宽
 
 # 4. 缓冲复用 + 内存稳定性（无泄漏验证）
 DISPLAY=:100 go test ./agent/ -run 'TestDecodePipelineStability|TestCaptureRawIntoReusesBuffer' -v -count=1

@@ -1,5 +1,5 @@
 // 控制端演示: 连中继 /view, 统计收到的截屏帧并周期性下发鼠标指令。
-// 运行: gox testdata/agent_viewer.js  (需先起 relay 与 agent_demo)
+// 运行: gox demo/agent_viewer.js  (需先起 relay 与 agent_demo)
 const ws = new WebSocket("ws://127.0.0.1:9000/view");
 let frames = 0;
 let totalBytes = 0;

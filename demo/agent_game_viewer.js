@@ -6,8 +6,8 @@
 //
 // 运行:
 //   relay                              # 终端 1: 中继
-//   DISPLAY=:0 ./gale testdata/agent_4k_demo.js       # 终端 2: 被控端 (Xvfb/真实屏)
-//   ./gale testdata/agent_game_viewer.js              # 终端 3: 本控制端
+//   DISPLAY=:0 gox demo/agent_4k_demo.js       # 终端 2: 被控端 (Xvfb/真实屏)
+//   gox demo/agent_game_viewer.js              # 终端 3: 本控制端
 //
 // 说明: 被控端默认按屏幕原生尺寸推流。若分辨率与本 viewer 的 VW/VH 不一致,
 //       putImageData 会按左上角对齐裁切 —— 生产应做缩放, 这里以原生尺寸演示。

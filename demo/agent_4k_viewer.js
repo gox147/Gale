@@ -1,5 +1,5 @@
 // 4K 视频流控制端演示: 连中继 /view, 统计 H.264 包并发送相对鼠标 + 按键指令。
-// 运行: gox testdata/agent_4k_viewer.js
+// 运行: gox demo/agent_4k_viewer.js
 const ws = new WebSocket("ws://127.0.0.1:9000/view");
 let packets = 0, bytes = 0, seq = 0;
 

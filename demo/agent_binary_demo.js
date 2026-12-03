@@ -3,8 +3,8 @@
 //
 // 运行:
 //   relay
-//   DISPLAY=:0 gox testdata/agent_binary_demo.js
-//   gox testdata/agent_binary_viewer.js
+//   DISPLAY=:0 gox demo/agent_binary_demo.js
+//   gox demo/agent_binary_viewer.js
 import { createVideoStream, screenSize, mouseMoveRel, keyDown, keyUp } from "gx/agent";
 
 const ws = new WebSocket("ws://127.0.0.1:9000/agent");

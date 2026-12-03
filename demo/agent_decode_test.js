@@ -1,6 +1,6 @@
 // 验证 createImageDecoder 在真实 Gox VM 环境下的回调链路 (无 GUI, 便于自动化)。
 // 用本地生成的 H.264 码流喂解码器, 验证 onFrame 收到 ImageData 且尺寸正确。
-// 运行: ./gale testdata/agent_decode_test.js
+// 运行: gox demo/agent_decode_test.js
 import { createImageDecoder, encoderInfo, screenSize, createVideoStream } from "gx/agent";
 
 const W = 640, H = 360;

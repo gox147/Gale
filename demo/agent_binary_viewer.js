@@ -1,5 +1,5 @@
 // 低延迟二进制串流控制端: 收 BinaryMessage 视频帧, 发文本控制指令。
-// 运行: gox testdata/agent_binary_viewer.js
+// 运行: gox demo/agent_binary_viewer.js
 const ws = new WebSocket("ws://127.0.0.1:9000/view");
 let frames = 0, bytes = 0, seq = 0;
 

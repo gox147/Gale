@@ -77,10 +77,10 @@ go run github.com/gox147/Gale-Relay/cmd/relay   # 或先用 Gale-Relay 构建出
 
 # 2) 被控端（Linux 需 X server；无显示器可用 Xvfb）
 Xvfb :99 -screen 0 1280x800x24 &
-DISPLAY=:99 ./gale testdata/agent_demo.js
+DISPLAY=:99 gox demo/agent_demo.js
 
 # 3) 控制端（另一终端）
-./gale testdata/agent_viewer.js
+gox demo/agent_viewer.js
 ```
 
 被控端每 250ms 上报一帧 base64 JPEG；控制端每 1 秒下发一次鼠标移动、每 5 次
@@ -193,8 +193,8 @@ dec.write(b64);                       // base64 Annex-B -> ffmpeg -> RGBA 帧
 **注意**：解码器的 `width/height` 必须与推流端一致，否则帧会被丢弃
 （`emit` 按 `w*h*4` 校验）。生产应做分辨率协商或缩放。
 
-完整可运行 demo：`testdata/agent_game_viewer.js`（控制端，含 putImageData
-显示 + 20Hz 相对鼠标 + 按键保持），配 `testdata/agent_4k_demo.js`（被控端）
+完整可运行 demo：`demo/agent_game_viewer.js`（控制端，含 putImageData
+显示 + 20Hz 相对鼠标 + 按键保持），配 `demo/agent_4k_demo.js`（被控端）
 和 `relay (Gale-Relay 仓库的 cmd/relay 二进制)`。端到端实测：被控端 97 包 → 控制端解出 90 帧
 RGBA（640×360），尺寸/数据校验通过；`putImageData` 已在 Xvfb 下截屏确认。
 
@@ -215,7 +215,7 @@ RGBA（640×360），尺寸/数据校验通过；`putImageData` 已在 Xvfb 下�
 
 ### 4K demo
 
-`testdata/agent_4k_demo.js`（被控端）+ `testdata/agent_game_viewer.js`（控制端，真正显示画面）
+`demo/agent_4k_demo.js`（被控端）+ `demo/agent_game_viewer.js`（控制端，真正显示画面）
 或 `agent_4k_viewer.js`（控制端，仅统计码流）。配合 `relay (Gale-Relay 仓库的 cmd/relay 二进制)` 使用。
 低配机器把 `width/height` 改成 `2560×1440` 或 `1920×1080`，帧率会显著改善。
 

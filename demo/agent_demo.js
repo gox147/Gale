@@ -2,7 +2,7 @@
 //
 // 运行:
 //   relay                              # 终端 1: 起中继
-//   DISPLAY=:0 gox testdata/agent_demo.js   # 终端 2: 被控端 (Linux 需 X server)
+//   DISPLAY=:0 gox demo/agent_demo.js   # 终端 2: 被控端 (Linux 需 X server)
 //
 // 生产部署必须加认证 + wss + 用户授权, 演示代码不做任何鉴权。
 import { capabilities, canIUse, screenSize, captureScreen, mouseMove, mouseClick, keyPress } from "gx/agent";

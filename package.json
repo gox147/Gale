@@ -1,0 +1,41 @@
+{
+  "name": "gale",
+  "version": "1.0.0",
+  "description": "游戏远程控制客户端 —— 基于 Gox (goxjs) 的 JS 应用，封装 gx/agent API，主打低延迟 2K/4K 串流",
+  "type": "module",
+  "main": "src/index.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./src/*": "./src/*",
+    "./demo/*": "./demo/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "demo",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "demo": "gox demo/agent_demo.js",
+    "demo:game": "gox demo/agent_game_demo.js",
+    "demo:viewer": "gox demo/agent_game_viewer.js",
+    "demo:4k": "gox demo/agent_4k_demo.js",
+    "demo:binary": "gox demo/agent_binary_demo.js",
+    "decode-test": "gox demo/agent_decode_test.js"
+  },
+  "keywords": [
+    "gox",
+    "goxjs",
+    "game",
+    "remote-control",
+    "streaming",
+    "low-latency",
+    "gxs-agent"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "gox": ">=0.28.0"
+  }
+}

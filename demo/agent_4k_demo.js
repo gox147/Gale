@@ -2,8 +2,8 @@
 //
 // 运行 (需要 ffmpeg; 真实 GPU 会自动选用 NVENC/QSV/VAAPI 硬编):
 //   relay                              # 终端 1
-//   DISPLAY=:0 gox testdata/agent_4k_demo.js    # 终端 2: 被控端
-//   gox testdata/agent_4k_viewer.js             # 终端 3: 控制端
+//   DISPLAY=:0 gox demo/agent_4k_demo.js    # 终端 2: 被控端
+//   gox demo/agent_4k_viewer.js             # 终端 3: 控制端
 //
 // 无 GPU 环境会回退 OpenH264 软编: 空屏 4K 可达 ~28fps, 复杂游戏画面
 // 会显著下降。硬编 (NVENC 等) 4K 可稳定 60fps —— 详见 docs/agent-guide.md。
